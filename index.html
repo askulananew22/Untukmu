@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aisyah 💙</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      transition:0.5s;
+
+      background:linear-gradient(to bottom,#dff4ff,#b7e5ff,#94d8ff);
+      overflow-x:hidden;
+      min-height:100vh;
+      color:#24445c;
+    }
+
+    .floating-heart{
+      position:fixed;
+      width:20px;
+      height:20px;
+      background:rgba(255,255,255,0.7);
+      transform:rotate(45deg);
+      animation:float 10s linear infinite;
+      z-index:1;
+    }
+
+    .floating-heart::before,
+    .floating-heart::after{
+      content:'';
+      position:absolute;
+      width:20px;
+      height:20px;
+      background:rgba(255,255,255,0.7);
+      border-radius:50%;
+    }
+
+    .floating-heart::before{
+      top:-10px;
+      left:0;
+    }
+
+    .floating-heart::after{
+      left:-10px;
+      top:0;
+    }
+
+    @keyframes float{
+      0%{
+        transform:translateY(100vh) rotate(45deg);
+        opacity:0;
+      }
+      10%{
+        opacity:1;
+      }
+      100%{
+        transform:translateY(-120vh) rotate(45deg);
+        opacity:0;
+      }
+    }
+
+    .login-screen{
+      width:100%;
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:20px;
+      position:relative;
+      z-index:2;
+    }
+
+    .login-box{
+      width:100%;
+      max-width:430px;
+      background:rgba(255,255,255,0.25);
+      backdrop-filter:blur(12px);
+      border:1px solid rgba(255,255,255,0.4);
+      border-radius:30px;
+      padding:40px 30px;
+      text-align:center;
+      box-shadow:0 10px 40px rgba(0,0,0,0.1);
+    }
+
+    .login-box h1{
+      font-size:35px;
+      margin-bottom:10px;
+      color:#1d4f70;
+    }
+
+    .login-box p{
+      color:#3d6985;
+      margin-bottom:25px;
+      line-height:1.6;
+    }
+
+    .login-box input{
+      width:100%;
+      padding:15px;
+      border:none;
+      border-radius:15px;
+      outline:none;
+      font-size:15px;
+      margin-bottom:15px;
+      background:white;
+    }
+
+    .login-box button{
+      width:100%;
+      padding:15px;
+      border:none;
+      border-radius:15px;
+      background:#5db8ff;
+      color:white;
+      font-size:16px;
+      cursor:pointer;
+      transition:0.3s;
+      font-weight:600;
+    }
+
+    .login-box button:hover{
+      background:#349ff0;
+      transform:scale(1.03);
+    }
+
+    .error{
+      margin-top:15px;
+      color:#ff4f7b;
+      font-size:14px;
+    }
+
+    .main-content{
+      display:none;
+      position:relative;
+      z-index:2;
+    }
+
+    header{
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      padding:20px;
+    }
+
+    header h1{
+      font-size:55px;
+      color:#184765;
+      margin-bottom:15px;
+    }
+
+    header p{
+      max-width:700px;
+      line-height:1.8;
+      color:#2f5f7c;
+      font-size:17px;
+    }
+
+    .scroll-text{
+      margin-top:30px;
+      font-size:14px;
+      animation:updown 1.5s infinite;
+      color:#356988;
+    }
+
+    @keyframes updown{
+      0%,100%{transform:translateY(0)}
+      50%{transform:translateY(8px)}
+    }
+
+    .gallery{
+      padding:50px 20px;
+      display:flex;
+      justify-content:center;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .photo{
+      width:220px;
+      background:white;
+      padding:10px;
+      border-radius:20px;
+      box-shadow:0 8px 25px rgba(0,0,0,0.08);
+      transform:rotate(-2deg);
+      transition:0.3s;
+    }
+
+    .photo:hover{
+      transform:scale(1.05) rotate(0deg);
+    }
+
+    .sparkle{
+      position:fixed;
+      width:10px;
+      height:10px;
+      border-radius:50%;
+      background:white;
+      pointer-events:none;
+      animation:sparkleAnim 0.8s linear forwards;
+      z-index:9999;
+    }
+
+    @keyframes sparkleAnim{
+      0%{
+        transform:scale(1);
+        opacity:1;
+      }
+      100%{
+        transform:scale(0);
+        opacity:0;
+      }
+    }
+
+    .love-section{
+      padding:100px 20px;
+      max-width:900px;
+      margin:auto;
+      text-align:center;
+    }
+
+    .love-box{
+      background:rgba(255,255,255,0.45);
+      backdrop-filter:blur(10px);
+      border-radius:30px;
+      padding:50px 30px;
+      box-shadow:0 10px 35px rgba(0,0,0,0.08);
+      border:1px solid rgba(255,255,255,0.5);
+    }
+
+    .love-box h2{
+      font-size:40px;
+      color:#184765;
+      margin-bottom:20px;
+    }
+
+    .love-box p{
+      line-height:2;
+      color:#315f7c;
+      font-size:16px;
+    }
+
+    .photo img{
+      width:100%;
+      border-radius:15px;
+      height:250px;
+      object-fit:cover;
+    }
+
+    .photo p{
+      text-align:center;
+      margin-top:10px;
+      color:#3d6985;
+      font-size:14px;
+    }
+
+    .messages{
+      padding:70px 20px;
+      max-width:1000px;
+      margin:auto;
+    }
+
+    .section-title{
+      text-align:center;
+      font-size:40px;
+      margin-bottom:50px;
+      color:#184765;
+    }
+
+    .message-card{
+      background:rgba(255,255,255,0.5);
+      backdrop-filter:blur(10px);
+      padding:30px;
+      border-radius:25px;
+      margin-bottom:30px;
+      border:1px solid rgba(255,255,255,0.5);
+      box-shadow:0 10px 30px rgba(0,0,0,0.07);
+      transition:0.3s;
+    }
+
+    .message-card:hover{
+      transform:translateY(-5px);
+    }
+
+    .message-card h3{
+      margin-bottom:15px;
+      color:#1d4f70;
+    }
+
+    .message-card p{
+      line-height:1.9;
+      color:#325f79;
+    }
+
+    .closing{
+      padding:90px 20px;
+      text-align:center;
+    }
+
+    .closing h2{
+      font-size:45px;
+      color:#184765;
+      margin-bottom:20px;
+    }
+
+    .closing p{
+      max-width:700px;
+      margin:auto;
+      line-height:1.9;
+      color:#315f7c;
+    }
+
+    .theme-toggle{
+      position:fixed;
+      top:20px;
+      right:20px;
+      z-index:999;
+      background:rgba(255,255,255,0.4);
+      backdrop-filter:blur(10px);
+      border:none;
+      padding:12px 18px;
+      border-radius:20px;
+      cursor:pointer;
+      color:#184765;
+      font-weight:600;
+    }
+
+    @keyframes starsFall{
+      0%{
+        transform:translateY(-100vh);
+        opacity:0;
+      }
+      100%{
+        transform:translateY(100vh);
+        opacity:1;
+      }
+    }
+
+    .star{
+      position:fixed;
+      color:white;
+      opacity:0.5;
+      animation:starsFall linear infinite;
+      z-index:0;
+      pointer-events:none;
+    }
+
+    .night-mode{
+      background:linear-gradient(to bottom,#0b1b35,#11264a,#1a3766);
+      color:white;
+    }
+
+    .night-mode .message-card,
+    .night-mode .love-box,
+    .night-mode .photo,
+    .night-mode .login-box{
+      background:rgba(255,255,255,0.12);
+      color:white;
+    }
+
+    .night-mode h1,
+    .night-mode h2,
+    .night-mode h3,
+    .night-mode p,
+    .night-mode footer{
+      color:#e9f6ff !important;
+    }
+
+    footer{
+      text-align:center;
+      padding:30px;
+      color:#356988;
+      font-size:14px;
+    }
+
+    audio{
+      display:none;
+    }
+
+    @keyframes cloudMove{
+      0%{
+        transform:translateX(-300px);
+      }
+      100%{
+        transform:translateX(1600px);
+      }
+    }
+
+    .typing-text{
+      border-right:3px solid #356988;
+      white-space:nowrap;
+      overflow:hidden;
+      animation:blink 0.8s infinite;
+    }
+
+    @keyframes blink{
+      50%{
+        border-color:transparent;
+      }
+    }
+
+    .hidden-message{
+      margin-top:30px;
+      text-align:center;
+    }
+
+    .hidden-message button{
+      padding:14px 22px;
+      border:none;
+      border-radius:20px;
+      background:#5db8ff;
+      color:white;
+      cursor:pointer;
+      font-weight:600;
+      box-shadow:0 5px 15px rgba(0,0,0,0.08);
+    }
+
+    .hidden-text{
+      margin-top:18px;
+      display:none;
+      color:#315f7c;
+      font-size:15px;
+    }
+
+    .ending-screen{
+      position:fixed;
+      inset:0;
+      background:rgba(10,20,40,0.95);
+      display:none;
+      justify-content:center;
+      align-items:center;
+      flex-direction:column;
+      z-index:99999;
+      color:white;
+      text-align:center;
+      padding:20px;
+    }
+
+    .ending-screen h1{
+      font-size:55px;
+      margin-bottom:15px;
+    }
+
+    .ending-screen p{
+      max-width:600px;
+      line-height:2;
+      color:#dfefff;
+    }
+
+    @media(max-width:768px){
+      header h1{
+        font-size:38px;
+      }
+
+      .section-title{
+        font-size:30px;
+      }
+
+      .closing h2{
+        font-size:33px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+
+
+<button class="theme-toggle" onclick="toggleTheme()">☁️ Night Sky</button>
+
+<div class="floating-heart" style="left:10%; animation-duration:9s;"></div>
+<div class="floating-heart" style="left:25%; animation-duration:12s;"></div>
+<div class="floating-heart" style="left:40%; animation-duration:10s;"></div>
+<div class="floating-heart" style="left:60%; animation-duration:14s;"></div>
+<div class="floating-heart" style="left:75%; animation-duration:11s;"></div>
+<div class="floating-heart" style="left:90%; animation-duration:13s;"></div>
+
+<div class="login-screen" id="loginScreen">
+  <div class="login-box">
+    <h1>Hi Aisyah 💙</h1>
+    <p>
+      Ada sesuatu yang harus Aisyah liatt.<br>
+      Tapi sebelum masuk... coba masukin password dulu yaa ☁️
+    </p>
+
+    <input type="password" id="password" placeholder="Masukin passwordnya di sini...">
+
+    <button onclick="checkPassword()">Masuk ✨</button>
+
+    <div class="error" id="error"></div>
+  </div>
+</div>
+
+<div class="main-content" id="mainContent">
+
+
+
+  <audio autoplay loop controls>
+    <source src="1000x.mp3" type="audio/mpeg">
+  </audio>
+
+  
+
+<div id="popupReminder" style="position:fixed; bottom:20px; left:20px; background:rgba(255,255,255,0.6); backdrop-filter:blur(10px); padding:14px 18px; border-radius:18px; color:#315f7c; box-shadow:0 5px 15px rgba(0,0,0,0.08); z-index:999; display:none;">
+  reminder: you're always beautiful💙
+</div>
+
+<div style="position:fixed; top:120px; left:-200px; font-size:60px; opacity:0.25; animation:cloudMove 35s linear infinite; z-index:0;">☁️</div>
+<div style="position:fixed; top:250px; left:-300px; font-size:45px; opacity:0.2; animation:cloudMove 50s linear infinite; z-index:0;">☁️</div>
+
+<header>
+    <h1>Haii Aisyah 💙</h1>
+
+    <p>
+      Halaman ini dibuat dari kumpulan pesan kecil, doa, dan cerita dari orang-orang yang sayang sama Aisyah.
+      Mungkin enggak semua orang bisa selalu ada di setiap harinya Aisyah,
+      tapi percaya deh.. banyak banget orang yang diam-diam bangga dan bahagia punya Aisyah di hidup mereka ☁️
+      terkhusus sahel bukan cuman bangga dan bahagia, tapi sangat sangat bangga dan bahagiaa punya Aisyah di hidup sahel ^-^
+    </p>
+
+    <div class="scroll-text">
+      Bacanya pelan-pelan aja yaa ↓
+    </div>
+  </header>
+
+  <section class="gallery">
+
+    <div class="photo">
+      <img src="aisyah1.jpg" alt="foto">
+      <p>your smile = home ☁️</p>
+    </div>
+
+    <div class="photo">
+      <img src="aisyah2.jpg" alt="foto">
+      <p>pretty sky & prettier you 💙</p>
+    </div>
+
+    <div class="photo">
+      <img src="aisyah3.jpg" alt="foto">
+      <p>memories that stay forever ✨</p>
+    </div>
+
+  </section>
+
+  <section class="messages">
+
+    <h2 class="section-title">Sedikit Pesan Untuk Aisyah 💌</h2>
+
+    <div class="message-card" id="messageBox">
+      <h3 id="sender">— Afikaa 🤍</h3>
+      <p id="messageText">
+        Haiii mbaaa, afika ada suatu pesan buat mbaa aisyah, ada banyaakkk
+        yang pertama pesannya mba aisyah harus selalu semanagt okeyy?, kata abang mba lagi saringan, emm afika belum tau sih saringan tu apa.
+        tapi kata abang susah, jadi mba aisyah semangat yaaa, afika doain mba aisyah lancar saringannya, terus jadi mubalighot yang faham.
+        <br><br>
+        teruss pesannya mbaa aisyah jangan sombong lagi sama afika, kalo marahan sama abang, ya sama abang aja marahnya, jangan ke fikaa juga,
+        afika mau deh punya mba kayak mba aisyah, mba sama abang aja ya nanti kalo udah besar, biar kita bisa main mbaa, kan kata mba aisyah mau ngajak fika jajan yang banyak hihi ☺️
+      </p>
+
+      <div style="margin-top:25px; display:flex; gap:10px; flex-wrap:wrap;">
+        <button onclick="prevMessage()" style="padding:12px 20px; border:none; border-radius:14px; background:#8fd2ff; color:white; cursor:pointer;">← Sebelumnya</button>
+
+        <button onclick="nextMessage()" style="padding:12px 20px; border:none; border-radius:14px; background:#5db8ff; color:white; cursor:pointer;">Pesan Berikutnya →</button>
+      </div>
+    </div>
+
+  </section>
+
+  <section class="aisyah-facts">
+
+  <div class="fact-box" style="background:rgba(255,255,255,0.45); backdrop-filter:blur(10px); border-radius:30px; padding:40px 25px; box-shadow:0 10px 30px rgba(0,0,0,0.08);">
+
+    <h2 class="section-title">Little Things About Aisyah ☁️</h2>
+
+    <div style="display:flex; flex-direction:column; gap:15px;">
+
+      <div style="background:rgba(255,255,255,0.55); padding:18px 20px; border-radius:18px; color:#315f7c; box-shadow:0 5px 15px rgba(0,0,0,0.05);">
+        💙 orangnya keliatan kuat, padahal hatinya lembut banget
+      </div>
+
+      <div style="background:rgba(255,255,255,0.55); padding:18px 20px; border-radius:18px; color:#315f7c; box-shadow:0 5px 15px rgba(0,0,0,0.05);">
+        ☁️ Aisyah tu ngeselin, suka sengaja buat sahel cemburu, biar apa coba?
+      </div>
+
+      <div style="background:rgba(255,255,255,0.55); padding:18px 20px; border-radius:18px; color:#315f7c; box-shadow:0 5px 15px rgba(0,0,0,0.05);">
+        😭 kalau udah manja lucu banget, kayakk anak kecill, semuanya di aduin, sampe di gigit nyamuk pun ngaduu, lucuuu sekalii
+      </div>
+
+      <div style="background:rgba(255,255,255,0.55); padding:18px 20px; border-radius:18px; color:#315f7c; box-shadow:0 5px 15px rgba(0,0,0,0.05);">
+        ✨ punya cara peduli yang diem-diem tapi kerasa, gamau ngaku kalo suka merhatin, sok cuekk, padahal penyayang
+      </div>
+
+      <div style="background:rgba(255,255,255,0.55); padding:18px 20px; border-radius:18px; color:#315f7c; box-shadow:0 5px 15px rgba(0,0,0,0.05);">
+        🌷 senyumnya tu bisa bikin suasana jadi lebih tenang, tentram, dan nyamaann, bisa nempel selama lamanya di ingetan sahel haha
+      </div>
+
+      <div style="background:rgba(255,255,255,0.55); padding:18px 20px; border-radius:18px; color:#315f7c; box-shadow:0 5px 15px rgba(0,0,0,0.05);">
+        🎧 kalau udah nyaman jadi lebih hangat dan cerewettt, suka cerita tentang apapun itu
+      </div>
+
+      <div style="background:rgba(255,255,255,0.55); padding:18px 20px; border-radius:18px; color:#315f7c; box-shadow:0 5px 15px rgba(0,0,0,0.05);">
+        🫶 Orangnya gak bisa jauh dari sahel, kalo jauh dari sahel kangen terus diaa tu, WHAHAAH
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section class="love-section">
+
+    <div class="love-box">
+      <h2> Ada yang ngasih pesan buat Kita 💙</h2>
+
+      <p>
+        kalo di pelajaran IPS manusia itu di katakan makhluk sosial,
+        Gak bisa hidup sendirian, jadi gimana kalo nanti kita hidup bersama? hahaah.
+        <br><br>
+        Sahel baca pesan-pesan ini terharu, ngasih motivasi sahel buat bener bener berjuang. ☁️
+        <br><br>
+        Aisyah, jatuh cinta sama seseorang yang ngebuat kita pengen memperbaiki diri itu ternyata gak sia sia ya, gak ada penyesalan,
+        mau endingnya bersama atau gak, kita tetep dapet hal positifnya, itu yang sahel rasain, jatuh cinta sama Aisyah gak ada sia sianya, gak ada rasa nyeselnya,
+        karena sahel jadi bisa banyak hal, mengupgrade diri agar pantes buat Aisyah, memang semua itu karena Alloh, tapi rasa cinta ini jadi perantaranya.
+        <br><br>
+        Kalo pun nanti akhirnya gak seperti yang kita inginkan,
+        Sahel tetep beruntung, dan bersyukur pernah jatuh cinta sama perempuan seperti Aisyah,
+        Alhamdulillahi JazaKillahu Khoiro Aisyah 💙
+      </p>
+
+      <div style="margin-top:40px; text-align:left; display:flex; flex-direction:column; gap:15px;">
+        <h3 style="text-align:center; margin-bottom:10px; color:#184765;">Pesan-pesannya💌</h3>
+
+        <div style="background:rgba(255,255,255,0.55); padding:15px; border-radius:15px;">— Ibunya Sahel: Aisyah, Sahel punya rasa sama lawan jenis itu normal ya, Ibu ga ngelarang kalian buat saling suka, tapi Ibu minta perasaan kalian jangan sampai di iringi dengan nafsu ya, kasih perasaan itu tujuan yang jelas, tujuan yang bisa membawa lebih dekat sama Alloh, maksud Ibu menikah, ga boleh cuman coba coba atau jalanin aja dulu, itu tujuannya kurang jelas, dan kalau yang jadi tujuan kalian ga tercapai itu berarti Alloh sudah mengatur yang terbaik, tapi yakinlah, percayalah, Alloh itu baikk ke semua hambanya, asal kalian berusaha, dan minta sama Alloh, Insyaallah dikasih Alloh yang terbaik, dan Ibu insyaallah selalu doain yang terbaik buat kalian berdua aisyah dan Sahel, Menikah itu bentuk Ibadah terlama dan penyempurnaan Ibadah, jadi menikahlah dengan pilihan kalian, berjuanglah bersama, bahagialah bersama, sedihlah bersama, dan menualah bersama 💙</div>
+        <div style="background:rgba(255,255,255,0.55); padding:15px; border-radius:15px;">— someone: ................ ☁️</div>
+        <div style="background:rgba(255,255,255,0.55); padding:15px; border-radius:15px;">— someone: ................ ✨</div>
+        <div style="background:rgba(255,255,255,0.55); padding:15px; border-radius:15px;">— Deo: Pesan buat Sahel dan aisyah "tetap semangat walaupun perjalanan kalian masih panjang, untuk sekarang kalian berjuang sendiri sendiri dulu yaa tapi tetap dengan tujuan yang sama, nanti kalau sudah waktunya ALLAH menyatukan kalian pasti kalian bisa sama sama, ALLAH itu baik kok selagi kalian punya tujuan yang positif pasti ALLAH akan menolong, teruss nanti kalau apa yang kalian berdua impikan sudah terwujud jangan lupa sama aku yaa, nanti kita kalo udah sukses teruss impian" yang kita impikan yang sering kita khayal saat tengah malam sudah terwujud nanti kita reunian sama pasangan kita masing masing  yaa wkwk, "keep the spirit to achieve what you want"</div>
+        <div style="background:rgba(255,255,255,0.55); padding:15px; border-radius:15px;">— Sakti: Pesan buat sahel dan aisyah,tetap semangat menjalani hidup yg sebentar ini, tetaplah selalu menolong agamanya allah dimanapun berada,jangan sampek melangar ya, karena umur-umur kayak kita ini rawan melangar, tetap dijaga diri kalian teruslah berusaha jangan takut gagal,ya walupun pada ahirnya ya gagal dan merasalah bahwa kegagalan itu ada hikmahnya yg bisa kita ambil,saya do'a kan semoga kalian berdua tetap dijaga allah dari maksiat dan semoga kelak akan menjalani rumah tangga yg harmonis  barokah.amin..... 🫶</div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <section style="padding:80px 20px; max-width:900px; margin:auto;">
+
+  <h2 class="section-title">Open When... 💌</h2>
+
+  <div style="display:flex; flex-direction:column; gap:15px;">
+
+    <details style="background:rgba(255,255,255,0.5); padding:18px; border-radius:18px; color:#315f7c;">
+      <summary style="cursor:pointer; font-weight:600;">open when sad ☁️</summary>
+      <p style="margin-top:12px;"> Hai, Aisyah sedih kenapa?, Aisyah boleh cerita sama Sahel kalo sedih, insyaalloh sahel selalu siap buat dengerin semuanyaa, tapi kalo Aisyah belum mau ceita issokey, sahel gak maksa Aisyah buat cerita semuanya, mungkin ada yang belum bisa Aisyah kasih tau ke sahel, tapi Aisyah harus tau, sahel selalu siap buat dengerin semua cerita dari Aisyah, sesibuk apapun sahel, insyaalloh sahel sempetin buat Aisyah. sedihnya gak boleh ditahan yaa Aisyah, kalo mau nangis gapapa nangisin aja, itu bukan berarti Aisyah cengeng kok, itu salah satu cara ngeluapin emosinya kita termasuk sedih, keluarin semuanya sampai lega yaa, tapi jangan lupa ngabarin sahel, sahel khawatir kalo Aisyah sedihnya lama, I wish I could take away a little of your sadness, and replace it with all good things you deserve. aisyah tau artinya?, hihi, kalo belum tau gak usah translate nanti capek kan lagi sedih, sahel artiin ni, artinya tu kayak kalo bisa sahel mau ngambil sedihnya aisyah itu, dan menukarnya dengan kebaikkan yang pantes Aisyah dapetin, hihi, I love youu  💙</p>
+    </details>
+
+    <details style="background:rgba(255,255,255,0.5); padding:18px; border-radius:18px; color:#315f7c;">
+      <summary style="cursor:pointer; font-weight:600;">open when tried 🌙</summary>
+      <p style="margin-top:12px;"> Aisyah capek?, mau di ceritaain atau mau di bawa istirahat aja?, itu pilihan Aisyah yaa, kalo mau diceritain dulu boleh, kalo terlalu capek dan mau langsung istirahat juga boleh, kalo ini tentang usahanya Aiysah, menurut sahel Aisyah udah hebat benget, udah keren, tapi tetep semua orang bisa capek, bisa lelah, Aisyah jangan terlalu maksain diri yaa, kasih waktu istirahat buat fisik dan pikirannya Aisyah, karena semua itu ada hak istirahatnya, Aisyah juga harus jaga kesehatan, boleh semangat tapi juga harus pinter memanage waktu yaa, kalo capek dibawa istirahat bukan berhenti okey?, gak ada hidup tanpa masalah, dan gak ada perjuangan tanpa rasa lelah, jadi siapin diri Aisyah, Kuatin diri Aiysah buat ngehadepin masalah yang dateng, dan sahel usahain gak akan biarin Aisyah ngehadepin masalah sendirian, kita hadepin sama sama ya, and remember, I will always support you, about anything, dan sahel selalu bangga dengan semua hal yang udah Aisyah capai sampai sekarang, so proud of Aisyah, I Love You ☁️</p>
+    </details>
+
+    <details style="background:rgba(255,255,255,0.5); padding:18px; border-radius:18px; color:#315f7c;">
+      <summary style="cursor:pointer; font-weight:600;">open when overthinking ✨</summary>
+      <p style="margin-top:12px;">Kenapaa inii, Overthinking kenapaa?, maaf ya Aisyah sahel bukan dukun tebak yang bisa nebak apa yang buat Aisyah overthinking, jadi jangan dipendem sendirian yaa, kalo pikirannya Aisyah terlalu rame, Aisyah boleh bagiin ke Sahel, Sahel mau kok bantuin Aisyah mikiriinnya, dan kalo ternyata sahel penyebab overthinkingnya Aisyah tapi sahelnya gak sadar, Aisyah kasih tau aja sahelnya, Kita bicarain, Komunikasiin, mungkin ada yang salah dari sahel yang buat Aisyah kepikiran atau ada kesalah pahaman yang ganggu pikiran Aisyah, Aisyah jangan ragu buat tegur sahel atau nanyain langsung ke sahel ya, Insyaalloh sahel akan jawab apapun itu dengan jujur, dan kalo overthinkingnya dateng karena rasa percaya diri Aisyah lagi turun, amal sholih di buang aja rasa tidak percaya dirinya itu, Aisyah inget ya semua orang berhak berpendapat tantang Aisyah, tapi tetep Aisyah yang pegang kendali atas diri Aisyah, mau orang bilang apa tentang Aisyah, dimata sahel Aiyah itu selalu baik, cantik, lembut, ramah, pokoknya semuanya tentang Aisyah, everything about Aisyah is perfect in my eyes, dan kalopun ada kurangnya, sahel gak peduli, sahel tetep akan terus bialng ke Aisyah "I Love You" 💙</p>
+    </details>
+
+  </div>
+
+  <div style="text-align:center; margin-top:40px;">
+    <button onclick="virtualHug()" style="padding:15px 24px; border:none; border-radius:20px; background:#5db8ff; color:white; font-weight:600; cursor:pointer; box-shadow:0 5px 15px rgba(0,0,0,0.08);">
+      Hadiah buat Aisyah ☁️
+    </button>
+
+    <p id="hugText" style="margin-top:15px; color:#315f7c; display:none;">
+      Aisyah dapet peluk jauh paling hangattt 💙
+    </p>
+  </div>
+
+</section>
+
+<section class="closing">
+    <h2>You Are Loved 💙</h2>
+
+    <p>
+      Kalau suatu hari Aisyah capek,
+      jangan lupa kalau masih banyak orang yang sayang dan peduli sama Aisyah.
+      Halaman ini mungkin cuma hal kecil,
+      tapi semua isi di dalamnya dibuat dengan tulus buat Aisyah ☁️
+      <br><br>
+      — Sahel kumpulin dari banyak orang, semoga Aisyah semangat liat ini yaa ✨
+    </p>
+  </section>
+
+  <div style="text-align:center; margin-top:50px;">
+  <button onclick="showEnding()" style="padding:15px 24px; border:none; border-radius:20px; background:#5db8ff; color:white; font-weight:600; cursor:pointer; box-shadow:0 5px 15px rgba(0,0,0,0.08);">
+    ending terakhir ☁️
+  </button>
+</div>
+
+<div class="hidden-message">
+  <button onclick="showHiddenMessage()">jangan dipencet 👀</button>
+
+  <div class="hidden-text" id="hiddenText">
+     ternyata banyak banget orang yang sayang sama Aisyah 💙☁️
+  </div>
+</div>
+
+<div class="ending-screen" id="endingScreen">
+  <h1>thank you for existing 💙</h1>
+  <p>
+    mungkin dunia kadang capek,
+    tapi semoga kamu selalu menemukan alasan buat tetap tersenyum ☁️
+  </p>
+</div>
+
+<footer>
+    made with love for Aisyah 💙
+  </footer>
+
+</div>
+
+<script>
+  function checkPassword(){
+    const password = document.getElementById('password').value;
+    const error = document.getElementById('error');
+
+    if(password === 'AisyahCantiikk'){
+      document.getElementById('loginScreen').style.display = 'none';
+      document.getElementById('mainContent').style.display = 'block';
+      window.scrollTo(0,0);
+    }else{
+      error.innerHTML = 'no no Aisyah salah 😭 coba inget lagi passwordnyaa';
+    }
+  }
+
+  const messages = [
+    {
+      sender: '— Afikaa 🤍',
+      full: `Haiii mbaaa, afika ada suatu pesan buat mbaa aisyah, ada banyaakkk, yang pertama pesannya mba aisyah harus selalu semanagt okeyy?, kata abang mba lagi saringan, emm afika belum tau sih saringan tu apa, tapi kata abang susah, jadi mba aisyah semangat yaaa, afika doain mba aisyah lancar saringannya, terus jadi mubalighot yang faham, teruss pesannya mbaa aisyah jangan sombong lagi sama afika, kalo marahan sama abang, ya sama abang aja marahnya, jangan ke fikaa juga, afika mau deh punya mba kayak mba aisyah, mba sama abang aja ya nanti kalo udah besar, biar kita bisa main mbaa, kan kata mba aisyah mau ngajak fika jajan yang banyak hihi, nanti ga usah ajak abang, kita berdua aja abisin uang abang ahahah, mbaa aisyah alhamdulillah jazakillahu khoiro ya mba mau nemenin afika pas afika ke pondoknya abang, afika sayang mba aisyah deh, kayak afika sayang abang, tapi mba aisyah jangan kasih tau abang, nanti dia cemburuuuu`
+    },
+    {
+      sender: '— Nadiya ✨',
+      full: `pesannya eumm semenjak aku akrab sama mba aisyah banyak sih perubahan perubahan buat diri dia sendiri dan aku bangga dia bisa lebih ngertiin dia sendiri dulu dia maksa bngt sampe dia capek tp sekarang dia udah ga gitu trus sekarang orang nya terbuka sihh ganyangka sih aku jadi temen deket nya dia yg udah kaya sodara sendiri tp bentar lagi jadi keluarga aku sih AAMIIN WKWKKWWK ☺️ semoga aja mba aisyah bisa apa ya intinya kaya dia perlu tau apa yang dia rasakan sebelum merhatiin orng lain dia perlu merhatiin dia sendiri truss kalo sama orang baru bisa lebih hangat lagi cara komunikasi nya karna pas pertama ngobrol awa kelas 1 aku ngerasa diaa ini orangnya masih kaku dan semoga mba aisyah selalu terjaga pergaulan dan apapun itu ga kehasut sama org org yg punya sifat jelek trus dia bisa tetap sama pendiriannya pokonya aku pengen liat dia bahagia sama cintannya entah siapapun itu pasti lucu banget sih kalau beliau manja cuteee wkwkwkwkw keliatan banget feminim nya kalo udh manja udh ga kaya independent women lgi feminimnya kerasa banget dan jarang sih beliau kaya gitu tp pas ama sahel dia manja banget semoga sahel bisa buat dia lebih manja karna dia udah sering kuat sendiri semoga kalian bisa jodoh ya karna cintanya kalian udah di level yg beda kaya ga keliatan main” dan tulus semoga keduanya sama” tulus dan menjadi keluarga ku dan ilham HIHIHIHI☺️☺️☺️☺️.`
+    },
+    {
+      sender: '— Zasqia 💙',
+      full: `Haiii kakak aisyahh.... 
+Inii qiaak
+Orang yang dulunya gak saling kenal,gak saling nyapa cuman sekedar tau orng ny eh sekarang bisa se akrab inii, yang awalnaya manggil mbak trus ibuk *** dan sekarang jadi kakakk,emmmm kakak atau mama Aisyah yaa iniiii wkwk gak bercanda ya kakk.
+ qiak banyak belajar dari kk Aisyah gmna sih jadi orng yg baik, sabar, cara menghadapi masalah, cara mensikapi seseorang dan masih banyak lagi lhhhh..... 
+Canda, tawa ,nangis,ke setrum, bad mood,jaga bareng pas pengajian ibuk2,beli baju iT yang kekecilan,dan masih sangat banyk lagi moment yang gak bisa ke tulis di sini intinya semua itu jadi kenangan indah  bngt sih selama bbrpa bulan kita jadi IT bareng2,Dan ada satu momen yang qiak gak akan lupain kakak Aisyah ngajarin qiak camera pas di kantor sekolah That's a moment that Qiak can't forget if his older brother is the one who has taught Qiak the camera until now❥
+Untuk kakak Aisyah sekarang semangatt terus yaa kakkk,tetap jadi orng yang baik Or maybe it will be better༼⁠ ⁠つ⁠ ⁠◕⁠‿⁠◕⁠ ⁠༽⁠つ, skrng kk lagi saringaann, semangat saringan nya semangat ngejar cita cita nya kakak So, be a person who is successful in the afterlife, a mubaligot who understands and is a scholar, Be a good and beautiful person, okay sis?cantik nian lh kakak tuu pantas lh abang suko kk kakak wkwkwk >⁠.⁠< dan jadi anak yang berbakti kepada kedua orang tua... Intinya kk harus SEMANGATTT
+Dan satu lagi ada abaang yang siap nunggin kakak niiiiiii cie ciee abaangg◕⁠ᴗ⁠◕⁠✿ ☁️`
+    },
+    {
+      sender: '— Fatkhan & Isna 🌷',
+      full: `Untukk mbaa aisyah eeeee supayaa tetep kayaa mba aisyah ya ku kenall yaaaaa, baik,ramah, jangann sampaii mbaa aisyah merubah siafat mba aisyah karna kata kata orang yang engga suka sama mba. 
+semogaa cita cita mba tercapaii, 
+bahagia trusss, MT yang faham yang barokah, langgeng sama abangg wkkwkwkwk. 
+ohh iyaa jazakallahukhoiro atass semuaaa nyaa yang mbaa kasihh ke akuu, semogaa dengan nama abang yaitu sahel semua perkara mba jadi lebih mudahh yaaaa.   see youu🍏🍎.`
+    },
+    {
+      sender: '— Taufan ✨',
+      full: `Mbak ai harap maklumi topan yang kurang pandai menyusun kata ini ya mbak😁, baiklah mulai dari mana ya biar enak mungkin dari alhamdulillahi jaza killlahu khoiro mbak sudah menjadi mbak yang baik di tim IT maupun di OSIS mungkin sekarang aku juga jarang berkomunikasi sama mbak soalnya gimana ya.... Pokoknya begitulah jaza killlahu khoiro mbak sudah selalu memberikan kalimat penyemangat di saat lagi di gempurnya kerjaan yang banyak, semoga mbak ai sukses jadi mubalighot nya ya mbak semangat mbak jalan mbak sudah semakin dekat ke impian mbak, mungkin hanya itu yang bisa topan sampaikan jaza killlahu khoiro atas waktunya mbak.`
+    },
+    {
+      sender: '— Alif ☁️',
+      full: `buat mbak aisyah, aku kurang pandai merangkai kata, jadi aku cuman mau nyampaikan, kalo aku bersyukur bisa akrab dengan semua tim IT terutama bang sahel dan mbak aisyah, kalian berdua adalah orang yang memotivasiku, semangat terus ya mbak saringannya, moga moga Allah paring jadi mubalighot yang faham, dan semangat mbak nunggu abang, abang tu serius.`
+    },
+    {
+      sender: '— Wili 💙',
+      full: `hayyy mbaaaa, aku Wili yg pernah satu time sama mba di TIME IT 
+semangat yaaa saringannya otw mubalighot nihhhh, semangat yaaaaa, keren mba mba ku udh mau jadi MT semua, 
+semangat yaaa, pasti semuanya ad ayg namanya cobaan nanti, Allah pernah berfirman 
+(fa inna ma'al us-ri yusroo)
+maka sesungguhnya bersama kesulitan ada kemudahan (QS. AL-insyirah: 5-6) 
+semangat yaaaa ada abang² an yg rela nunggu bertahun tahun lohhhhh.`
+    },
+    {
+      sender: '— Vicky 🌙',
+      full: `Untuk Aisyah,keep strong teruss ya,karna aku tau Aisyah ini orangnya dewasa sekali ngadepin hal² mau musibah ataupun cobaan atau nikmat Alloh,karna aku udah kenal Aisyah udah lama, semoga cita² mulianya tercapai mbak, asalkan tidak melanggar atau malah melalaikan akhirot ya,karna _nabi Muhammad bersabda: " orang yang lebih mengutamakan dunia mengalahkan akhirot,maka orang ini akan jadi sejelek²nya orang disisi Alloh di hari kiamat"_okee aku udah tau Aisyah ini orangnya baik.`
+    },
+    {
+      sender: '— someone 🌸',
+      full: `.............................`
+    },
+    {
+      sender: '— Sahel 🫶',
+      full: `...........................`
+    }
+  ];
+
+  let currentMessage = 0;
+  let isExpanded = false;
+
+  function showMessage(index){
+    isExpanded = false;
+    const msg = messages[index];
+
+    const shortText = msg.full.length > 160 ? msg.full.substring(0,160) + '...' : msg.full;
+
+    document.getElementById('sender').innerHTML = msg.sender;
+    document.getElementById('messageText').innerHTML = `
+      <span id="msgContent">${shortText}</span>
+      ${msg.full.length > 160 ? `<br><button onclick="toggleReadMore()" style="margin-top:12px; padding:10px 16px; border:none; border-radius:12px; background:#5db8ff; color:white; cursor:pointer;">read more</button>` : ''}
+    `;
+  }
+
+  function toggleReadMore(){
+    const msg = messages[currentMessage];
+    const content = document.getElementById('msgContent');
+
+    if(!isExpanded){
+      content.innerHTML = msg.full;
+      isExpanded = true;
+    } else {
+      const shortText = msg.full.substring(0,160) + '...';
+      content.innerHTML = shortText;
+      isExpanded = false;
+    }
+  }
+
+  function nextMessage(){
+    currentMessage++;
+    if(currentMessage >= messages.length) currentMessage = 0;
+    showMessage(currentMessage);
+  }
+
+  function prevMessage(){
+    currentMessage--;
+    if(currentMessage < 0) currentMessage = messages.length - 1;
+    showMessage(currentMessage);
+  }
+
+  const text = 'Untuk Aisyah 💙';
+  let i = 0;
+
+  
+
+  function showHiddenMessage(){
+    document.getElementById('hiddenText').style.display = 'block';
+  }
+
+  setTimeout(() => {
+    document.getElementById('popupReminder').style.display = 'block';
+  }, 4000);
+
+  setTimeout(() => {
+    document.getElementById('popupReminder').style.display = 'none';
+  }, 9000);
+
+  setTimeout(() => {
+    document.getElementById('fakeNotif').style.display = 'block';
+  }, 7000);
+
+  setTimeout(() => {
+    document.getElementById('fakeNotif').style.display = 'none';
+  }, 12000);
+
+  function virtualHug(){
+    document.getElementById('hugText').style.display = 'block';
+  }
+
+  function toggleTheme(){
+    document.body.classList.toggle('night-mode');
+
+    if(document.body.classList.contains('night-mode')){
+      for(let i = 0; i < 25; i++){
+        const star = document.createElement('div');
+        star.classList.add('star');
+        star.innerHTML = '✦';
+
+        star.style.left = Math.random() * window.innerWidth + 'px';
+        star.style.animationDuration = (Math.random() * 10 + 8) + 's';
+        star.style.fontSize = (Math.random() * 10 + 10) + 'px';
+
+        document.body.appendChild(star);
+
+        setTimeout(() => {
+          star.remove();
+        }, 15000);
+      }
+    }
+  }
+</script>
+
+</body>
+</html>
